@@ -4,7 +4,6 @@ import './styles/theme.css';
 import './styles/base.css';
 import './ui/grain.css';
 import './ui/invert.css';
-import { mountCursor } from './ui/cursor.js';
 
 import { mountHero } from './sections/hero/index.js';
 import { mountAbout } from './sections/about/index.js';
@@ -15,4 +14,3 @@ mountHero(document.getElementById('hero'));
 mountAbout(document.getElementById('about'));
 mountProjects(document.getElementById('projects'));
 mountContact(document.getElementById('contact'));
-mountCursor();

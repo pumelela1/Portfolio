@@ -7,11 +7,16 @@ export function mountAbout(el) {
   el.innerHTML = `
     <p class="section-label">About</p>
     <h2>About <em>me</em></h2>
-    ${site.about.map((p) => `<p>${p}</p>`).join('')}
+    <div class="about-grid">
+      <p class="about-lead">${site.aboutLead}</p>
+      <div class="about-body">
+        ${site.about.map((p) => `<p>${p}</p>`).join('')}
+      </div>
+    </div>
 
     <h3 class="about-sub">Skills</h3>
-    <div class="about-skills">
-      ${Object.entries(site.skills).map(([k, v]) => `<p><b>${k}:</b> ${v}</p>`).join('')}
-    </div>
+    <dl class="about-skills">
+      ${Object.entries(site.skills).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+    </dl>
   `;
 }

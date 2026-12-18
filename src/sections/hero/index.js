@@ -1,6 +1,7 @@
 // HERO (landing). Full screen: a typed greeting with your name. Nothing else.
 import './hero.css';
 import site from '../../data/site.json';
+import { mountDoodles } from './doodles.js';
 
 const [FIRST, ...REST] = site.name.split(' ');
 const LAST = REST.join(' ');
@@ -39,10 +40,18 @@ export function mountHero(el) {
     <div class="hero-text">
       <p class="hero-greet"></p>
       <h1 class="hero-name"><span class="hero-first"></span> <em class="hero-last"></em><span class="hero-caret" aria-hidden="true"></span></h1>
+      <svg class="hero-underline" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M8,18 C120,8 260,26 390,14 S560,10 592,16" />
+      </svg>
       <p class="hero-line">${site.heroLine}</p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-main" href="#projects">See my projects</a>
+        <a class="hero-btn" href="mailto:${site.contact.email}">Email me</a>
+      </div>
     </div>
     <span class="sr-only">${site.heroGreeting || "Hi, I'm"} ${site.name}</span>
     <a class="hero-scroll" href="#about">scroll ↓</a>
   `;
+  mountDoodles(el);
   typeIntro(el);
 }

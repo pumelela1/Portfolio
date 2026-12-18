@@ -1,12 +1,41 @@
 {
-  "_howTo": "Put certificate images in public/certificates/ and write the file name in \"image\". \"verify\" is an optional official verification link.",
+  "_howTo": "Put certificate images in public/certificates/ and list their file names in \"images\" (several images open as one gallery). \"verify\" is an optional official link.",
   "certificates": [
-    { "title": "Summer Analytics 2026: Data Science and Machine Learning", "issuer": "Consulting and Analytics Club, IIT Guwahati", "image": "", "verify": "" },
-    { "title": "Generative AI", "issuer": "MTN Skills Academy", "image": "", "verify": "" },
-    { "title": "AI for All", "issuer": "MTN Skills Academy", "image": "", "verify": "" },
-    { "title": "Boost Your Productivity with Microsoft Copilot", "issuer": "MTN Skills Academy", "image": "", "verify": "" },
-    { "title": "Building with Bob", "issuer": "IBM", "image": "", "verify": "" },
-    { "title": "Entelect Hackathon", "issuer": "Entelect", "image": "", "verify": "" },
-    { "title": "Cybersecurity Analyst Job Simulation", "issuer": "Tata Group · Forage", "image": "", "verify": "" }
+    {
+      "title": "Summer Analytics 2026: Data Science and Machine Learning",
+      "issuer": "Consulting and Analytics Club, IIT Guwahati",
+      "verify": "https://certificate.givemycertificate.com/c/b5eb4ca2-6c5c-4786-a475-d720110bb7cc",
+      "images": []
+    },
+    {
+      "title": "AI courses: Generative AI, AI for All and Microsoft Copilot",
+      "issuer": "MTN Skills Academy (with Microsoft Learn)",
+      "images": [
+        "mtn-generative-ai.webp",
+        "mtn-ai-for-all.webp",
+        "mtn-copilot.webp"
+      ],
+      "verify": ""
+    },
+    {
+      "title": "IBM AI Racing League: Program Completion Certificate",
+      "issuer": "IBM SkillsBuild",
+      "verify": "",
+      "images": []
+    },
+    {
+      "title": "Entelect Hackathon",
+      "issuer": "Entelect",
+      "verify": "",
+      "images": []
+    },
+    {
+      "title": "Cybersecurity Analyst Job Simulation: Identity and Access Management (IAM)",
+      "issuer": "Tata Group · Forage",
+      "verify": "",
+      "images": [
+        "forage-tata-cybersecurity.webp"
+      ]
+    }
   ]
 }

@@ -15,3 +15,5 @@
 
 .contact-links a { text-decoration: none; border: 1px solid var(--text); padding: 6px 12px; display: inline-block; }
 .contact-links a:hover { background: var(--text); color: var(--bg); }
+.proj-sketch { transition: filter .25s ease; }
+.proj-card:hover .proj-sketch { filter: invert(1) hue-rotate(180deg); }   /* white lines, pink stays pink */

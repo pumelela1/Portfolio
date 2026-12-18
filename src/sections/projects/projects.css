@@ -24,3 +24,25 @@
 .proj-certs { padding-left: 20px; }
 .proj-certs li { margin: 6px 0; }
 .proj-certs a, .proj-certs .proj-link-empty { margin-left: 10px; font-size: 13px; }
+
+/* Hand-drawn project sketches */
+.proj-sketch { background: transparent; }
+.proj-sketch svg { display: block; width: 100%; height: 100%; }
+
+/* certificate View button + pop-up */
+.proj-cert-view {
+  margin-left: 10px; font: inherit; font-size: 13px; cursor: pointer;
+  background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.proj-dialog { border: 1px solid var(--line); padding: 16px; max-width: min(92vw, 1000px); background: var(--bg); }
+.proj-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.proj-dialog img { display: block; max-width: 100%; max-height: 78vh; }
+.proj-dialog-bar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.proj-dialog-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-soft); }
+.proj-dialog-prev, .proj-dialog-next {
+  font-size: 16px; background: none; border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; cursor: pointer;
+}
+.proj-dialog-close {
+  margin-left: auto; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+  background: var(--text); color: var(--bg); border: none; padding: 10px 16px; cursor: pointer;
+}

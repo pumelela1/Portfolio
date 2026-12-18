@@ -167,8 +167,8 @@
     {
       "id": "racing",
       "group": "offsyllabus",
-      "title": "AI Racing League (IBM Building with Bob)",
-      "meta": "IBM Building with Bob · individual · Python · TORCS simulator",
+      "title": "IBM AI Racing League",
+      "meta": "IBM SkillsBuild · individual · Python · TORCS simulator",
       "description": "A self-driving race car that follows a planned racing line. It cut the lap time from 1:40 to 1:12.",
       "what": "A self-driving race car controller for the Corkscrew track.",
       "how": "Follows a pre-computed racing line and speed plan for every metre, controlling steering, brakes, throttle and gears.",

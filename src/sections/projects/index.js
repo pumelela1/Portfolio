@@ -3,12 +3,14 @@
 import './projects.css';
 import data from '../../data/projects.json';
 import certData from '../../data/certificates.json';
+import { hasSketch, drawSketch } from './sketches.js';
 
 const BASE = import.meta.env.BASE_URL; // "/Portfolio/"
 const LINK_LABELS = { report: 'Read the report', github: 'GitHub', docs: 'Documentation', youtube: 'YouTube', live: 'Live site', certificate: 'Certificate' };
 
 function imageSlot(p) {
-  // Only show a picture when there is one
+  // Hand-drawn sketch if this project has one, otherwise a picture if there is one
+  if (hasSketch(p.id)) return `<div class="proj-img proj-sketch" data-sketch="${p.id}"></div>`;
   if (!p.image) return '';
   return `<img class="proj-img" src="${BASE}images/projects/${p.image}" alt="${p.imageAlt || p.title}" loading="lazy">`;
 }
@@ -24,7 +26,7 @@ function links(p) {
 
 function card(p) {
   return `
-    <article class="proj-card" id="project-${p.id}" data-cursor="View">
+    <article class="proj-card" id="project-${p.id}">
       ${imageSlot(p)}
       <h4>${p.title}</h4>
       <p class="proj-meta">${p.meta}</p>
@@ -56,9 +58,48 @@ export function mountProjects(el) {
     <ul class="proj-certs">
       ${certData.certificates.map((c) => `
         <li>${c.title} <span class="proj-meta">· ${c.issuer}</span>
-          ${c.image ? `<a href="${BASE}certificates/${c.image}" target="_blank" rel="noopener">View</a>` : ''}
-          ${c.verify ? `<a href="${c.verify}" target="_blank" rel="noopener">Verify</a>` : ''}
+          ${c.images.length ? `<button class="proj-cert-view" type="button" data-imgs="${c.images.map((f) => BASE + 'certificates/' + f).join('|')}" data-title="${c.title}">View${c.images.length > 1 ? ` (${c.images.length})` : ''}</button>` : ''}
+          ${c.verify ? `<a href="${c.verify}" target="_blank" rel="noopener">${c.images.length ? 'Verify' : 'View'}</a>` : ''}
         </li>`).join('')}
     </ul>
+
+    <dialog class="proj-dialog">
+      <img alt="">
+      <div class="proj-dialog-bar">
+        <button class="proj-dialog-prev" type="button" aria-label="Previous">←</button>
+        <span class="proj-dialog-count"></span>
+        <button class="proj-dialog-next" type="button" aria-label="Next">→</button>
+        <button class="proj-dialog-close" type="button">Close</button>
+      </div>
+    </dialog>
   `;
+
+  // certificate pop-up: shows the image(s) on the page, nothing downloads
+  const dlg = el.querySelector('.proj-dialog');
+  const img = dlg.querySelector('img');
+  let list = [], idx = 0, title = '';
+  function show() {
+    img.src = list[idx]; img.alt = `${title} certificate ${idx + 1}`;
+    const many = list.length > 1;
+    dlg.querySelector('.proj-dialog-count').textContent = many ? `${idx + 1} of ${list.length}` : '';
+    dlg.querySelectorAll('.proj-dialog-prev, .proj-dialog-next').forEach((b) => { b.hidden = !many; });
+  }
+  el.querySelectorAll('.proj-cert-view').forEach((b) => b.addEventListener('click', () => {
+    list = b.dataset.imgs.split('|'); idx = 0; title = b.dataset.title;
+    show(); dlg.showModal();
+  }));
+  dlg.querySelector('.proj-dialog-prev').addEventListener('click', () => { idx = (idx - 1 + list.length) % list.length; show(); });
+  dlg.querySelector('.proj-dialog-next').addEventListener('click', () => { idx = (idx + 1) % list.length; show(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') dlg.querySelector('.proj-dialog-next').click();
+    if (e.key === 'ArrowLeft') dlg.querySelector('.proj-dialog-prev').click();
+  });
+  dlg.querySelector('.proj-dialog-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click outside closes
+
+  // draw the sketches into their slots
+  el.querySelectorAll('.proj-sketch').forEach((slot) => {
+    const p = data.projects.find((x) => x.id === slot.dataset.sketch);
+    slot.appendChild(drawSketch(p.id, p.title));
+  });
 }

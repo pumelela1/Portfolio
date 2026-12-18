@@ -2,9 +2,8 @@
   "name": "Pumelela Mapukata",
   "heroLine": "Computer Science · University of the Witwatersrand",
   "about": [
-    "I'm a final-year BSc Computer Science and Computational Applications student at the University of the Witwatersrand, graduating in March 2027.",
-    "The parts of computer science I enjoy most are the ones where you have to think before you build: algorithms, operating systems, machine learning and software design. That shows in my work: an AI soccer team that finished 14th of 269, a CPU scheduler that scored 100%, and a machine learning model that reached 0.801 on Kaggle.",
-    "I'm especially interested in cybersecurity, and I'm looking for opportunities where I can keep growing in it."
+    "My strengths lie in the analytical side of computer science: algorithms, operating systems, machine learning and software design. I approach problems by understanding them fully before building a solution, and I value work that is correct, well reasoned and clearly explained.",
+    "I am particularly interested in cybersecurity and in software design and engineering. In 2027 I plan to pursue an Honours degree in Computer Science to deepen my knowledge in these areas, and I am looking for opportunities that will allow me to keep learning and contribute meaningfully."
   ],
   "skills": {
     "Languages": "Python, Java, JavaScript, TypeScript, C, C++, SQL",
@@ -20,5 +19,6 @@
     "linkedin": "https://www.linkedin.com/in/pumelela-mapukata-75a562324/",
     "cv": ""
   },
-  "heroGreeting": "Hi, I'm"
+  "heroGreeting": "Hi, I'm",
+  "aboutLead": "Final-year BSc Computer Science and Computational Applications student at the University of the Witwatersrand, graduating in March 2027."
 }
