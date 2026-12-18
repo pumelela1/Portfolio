@@ -12,12 +12,6 @@
   --accent: #111111;      /* links / highlights */
   --placeholder: #f2f2f2; /* empty image boxes */
 
-  /* 3D hero colours (read by the hero scene) */
-  --hero-bg: #f4f4f4;
-  --hero-suit: #9a9a9a;
-  --hero-panel: #555555;
-  --hero-detail: #222222;
-  --hero-glow: #ffffff;
 
 }
 
@@ -31,22 +25,6 @@
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --display-weight: 800;
   --display-tracking: -0.035em;
-  --font-accent: "Instrument Serif", Georgia, serif;
-  --font-body: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-[data-font="editorial"] {      /* B: Magazine / editorial */
-  --font-display: "Fraunces", Georgia, serif;
-  --display-weight: 600;
-  --display-tracking: -0.02em;
-  --font-accent: "Fraunces", Georgia, serif;
-  --font-body: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-}
-[data-font="wide"] {           /* C: Wide, quirky, techy */
-  --font-display: "Syne", system-ui, sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.01em;
   --font-accent: "Instrument Serif", Georgia, serif;
   --font-body: "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

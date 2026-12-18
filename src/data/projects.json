@@ -17,8 +17,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "note": "repo is private"
+      }
     },
     {
       "id": "short-order",
@@ -54,8 +53,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "note": "GitHub private: exam work"
+      }
     },
     {
       "id": "adamas2aurum",
@@ -65,7 +63,7 @@
       "description": "A location-based campus game where Wits students answer trivia and battle with cards at real places on campus.",
       "what": "A location-based campus trivia and card-battle game for Wits.",
       "how": "Node.js + Express backend, MySQL, Google and email login, a Leaflet campus map, and WebSockets for live battles.",
-      "result": "[add your result]",
+      "result": "",
       "image": "",
       "imageAlt": "",
       "links": {
@@ -74,8 +72,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "note": "main repo is private"
+      }
     },
     {
       "id": "stokvel",
@@ -103,7 +100,7 @@
       "description": "A 3D browser detective game across three levels: the crime scene, the forensic lab and a city chase (I built the chase).",
       "what": "A 3D browser game. You investigate a professor's death across three levels: the office, the forensic lab, and a chase through the city of Genesis.",
       "how": "Three.js with first-person controls, evidence collection tools and a UV torch. I built Level 3, the chase.",
-      "result": "[add your result]",
+      "result": "",
       "image": "",
       "imageAlt": "",
       "links": {
@@ -111,8 +108,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "note": "live site to redeploy"
+      }
     },
     {
       "id": "wearable-ml",
@@ -140,7 +136,7 @@
       "description": "An AI snake that uses A* search to find the safest path while competing against other snakes.",
       "what": "An AI snake that competes against other snakes in a multiplayer game.",
       "how": "A* search to find paths, re-planning as walls, obstacles and other snakes move.",
-      "result": "[add your result]",
+      "result": "",
       "image": "",
       "imageAlt": "",
       "links": {
@@ -193,11 +189,11 @@
       "id": "rat",
       "group": "offsyllabus",
       "title": "RAT: Repo Analysis Tool",
-      "meta": "started in a Software Design test · TypeScript · upgrade coming",
-      "description": "Analyses any Git repository to show who changed what and which files are most likely to break, and explains it in plain English with AI.",
+      "meta": "started in a Software Design test · TypeScript",
+      "description": "Analyses any Git repository to show who changed what, file by file and folder by folder, across its whole history.",
       "what": "Upload a Git repository (zip or URL) and get file, folder and author metrics across its whole history.",
       "how": "Reads the full git log, stores per-commit changes in SQLite, handles renames and merges correctly.",
-      "result": "[upgrade coming: risky-file prediction and charts (Summer Analytics 2026) + AI \"explain this repo\" (MTN Generative AI)]",
+      "result": "",
       "image": "",
       "imageAlt": "",
       "links": {
@@ -205,49 +201,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "certificates": [
-        "Summer Analytics 2026: Data Science and Machine Learning (IIT Guwahati)",
-        "MTN Skills Academy: Generative AI"
-      ]
-    },
-    {
-      "id": "cyber-research",
-      "group": "offsyllabus",
-      "title": "Race Conditions as Security Holes",
-      "meta": "research report · Operating Systems + Tata Group Cybersecurity (Forage) · coming soon",
-      "description": "How bugs in locks and threads, where a program checks something and then uses it, let attackers break in, and how to prevent them.",
-      "what": "[the question the research answers]",
-      "how": "[sources, real examples, any small demo]",
-      "result": "[key findings]",
-      "image": "",
-      "imageAlt": "",
-      "certificates": [
-        "Tata Group Cybersecurity Analyst Job Simulation (Forage)"
-      ],
-      "links": {
-        "report": "",
-        "certificate": ""
       }
-    },
-    {
-      "id": "entelect",
-      "group": "offsyllabus",
-      "title": "[Entelect Hackathon project]",
-      "meta": "Entelect Hackathon · 12 September 2026",
-      "description": "[short description]",
-      "what": "[what your team built]",
-      "how": "[tools / tech, your part]",
-      "result": "",
-      "image": "",
-      "imageAlt": "",
-      "links": {
-        "github": "",
-        "youtube": "",
-        "live": "",
-        "certificate": ""
-      },
-      "note": "code to find and commit"
     },
     {
       "id": "hlehle",
@@ -265,8 +219,7 @@
         "youtube": "",
         "live": "",
         "certificate": ""
-      },
-      "note": "GitHub private, add live link"
+      }
     }
   ]
 }

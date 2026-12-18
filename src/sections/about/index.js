@@ -8,7 +8,6 @@ export function mountAbout(el) {
     <p class="section-label">About</p>
     <h2>About <em>me</em></h2>
     ${site.about.map((p) => `<p>${p}</p>`).join('')}
-    <p class="todo">To fill in: a few lines about you, in your own words (site.json → "about").</p>
 
     <h3 class="about-sub">Skills</h3>
     <div class="about-skills">

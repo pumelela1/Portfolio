@@ -1,10 +1,10 @@
 {
   "name": "Pumelela Mapukata",
-  "heroName": "PUMELELA MAPUKATA",
   "heroLine": "Computer Science · University of the Witwatersrand",
   "about": [
-    "BSc Computer Science and Computational Applications, University of the Witwatersrand. Graduating March 2027.",
-    "Interests: software engineering, AI, data and cybersecurity."
+    "I'm a final-year BSc Computer Science and Computational Applications student at the University of the Witwatersrand, graduating in March 2027.",
+    "The parts of computer science I enjoy most are the ones where you have to think before you build: algorithms, operating systems, machine learning and software design. That shows in my work: an AI soccer team that finished 14th of 269, a CPU scheduler that scored 100%, and a machine learning model that reached 0.801 on Kaggle.",
+    "I'm especially interested in cybersecurity, and I'm looking for opportunities where I can keep growing in it."
   ],
   "skills": {
     "Languages": "Python, Java, JavaScript, TypeScript, C, C++, SQL",

@@ -1,4 +1,4 @@
-// HERO (landing). Full screen: the 3D hero scene + a typed greeting. Nothing else.
+// HERO (landing). Full screen: a typed greeting with your name. Nothing else.
 import './hero.css';
 import site from '../../data/site.json';
 
@@ -12,58 +12,37 @@ function typeIntro(el) {
     [el.querySelector('.hero-first'), FIRST],
     [el.querySelector('.hero-last'), LAST],
   ];
-  parts.forEach(([node]) => { node.textContent = ''; });
-  el.querySelector('.hero-name').appendChild(el.querySelector('.hero-caret'));
-  el.classList.remove('hero-typed-done');
+  const caret = el.querySelector('.hero-caret');
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     parts.forEach(([node, text]) => { node.textContent = text; });
+    el.querySelector('.hero-name').appendChild(caret);
     el.classList.add('hero-typed-done');
-    return () => {};
+    return;
   }
 
-  let part = 0, i = 0, timer;
-  const caret = el.querySelector('.hero-caret');
+  let part = 0, i = 0;
   function step() {
     const [node, text] = parts[part];
     node.textContent = text.slice(0, ++i);
     node.appendChild(caret);              // caret follows the text being typed
     if (i >= text.length) { part++; i = 0; }
     if (part >= parts.length) { el.classList.add('hero-typed-done'); return; }
-    const pause = i === 0 ? 350 : 70 + Math.random() * 60; // small pause between parts
-    timer = setTimeout(step, pause);
+    setTimeout(step, i === 0 ? 350 : 70 + Math.random() * 60); // small pause between parts
   }
-  timer = setTimeout(step, 200);
-  return () => clearTimeout(timer);
+  setTimeout(step, 500);
 }
 
 export function mountHero(el) {
   el.classList.add('hero');
   el.innerHTML = `
-    <div class="hero-canvas"></div>
     <div class="hero-text">
       <p class="hero-greet"></p>
       <h1 class="hero-name"><span class="hero-first"></span> <em class="hero-last"></em><span class="hero-caret" aria-hidden="true"></span></h1>
       <p class="hero-line">${site.heroLine}</p>
     </div>
     <span class="sr-only">${site.heroGreeting || "Hi, I'm"} ${site.name}</span>
-    <button class="hero-replay" type="button">Replay</button>
-    <div class="hero-scroll">scroll ↓</div>
+    <a class="hero-scroll" href="#about">scroll ↓</a>
   `;
-
-  let stopTyping = () => {};
-  const startText = () => { el.classList.add('hero-landed'); stopTyping(); stopTyping = typeIntro(el); };
-
-  // Three.js is loaded separately so the rest of the page appears fast.
-  import('./scene.js')
-    .then(({ startHeroScene }) => {
-      const scene = startHeroScene(el.querySelector('.hero-canvas'), startText);
-      el.querySelector('.hero-replay').addEventListener('click', () => {
-        stopTyping();
-        el.classList.remove('hero-landed');
-        scene.replay();
-      });
-    })
-    .catch(startText); // if 3D fails, still show the greeting
+  typeIntro(el);
 }

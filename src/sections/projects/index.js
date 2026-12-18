@@ -8,18 +8,18 @@ const BASE = import.meta.env.BASE_URL; // "/Portfolio/"
 const LINK_LABELS = { report: 'Read the report', github: 'GitHub', docs: 'Documentation', youtube: 'YouTube', live: 'Live site', certificate: 'Certificate' };
 
 function imageSlot(p) {
-  if (p.image) {
-    return `<img class="proj-img" src="${BASE}images/projects/${p.image}" alt="${p.imageAlt || p.title}" loading="lazy">`;
-  }
-  return `<div class="proj-img proj-img-empty">image coming<br><small>${p.id}.webp</small></div>`;
+  // Only show a picture when there is one
+  if (!p.image) return '';
+  return `<img class="proj-img" src="${BASE}images/projects/${p.image}" alt="${p.imageAlt || p.title}" loading="lazy">`;
 }
 
 function links(p) {
-  return Object.entries(p.links)
-    .map(([k, url]) => url
-      ? `<a href="${url}" target="_blank" rel="noopener">${LINK_LABELS[k] || k}</a>`
-      : `<span class="proj-link-empty">${LINK_LABELS[k] || k}</span>`)
+  // Only show links that exist
+  const html = Object.entries(p.links)
+    .filter(([, url]) => url)
+    .map(([k, url]) => `<a href="${url}" target="_blank" rel="noopener">${LINK_LABELS[k] || k}</a>`)
     .join('');
+  return html ? `<div class="proj-links">${html}</div>` : '';
 }
 
 function card(p) {
@@ -33,8 +33,7 @@ function card(p) {
       <p><b>How:</b> ${p.how}</p>
       ${p.result ? `<p><b>Result:</b> ${p.result}</p>` : ''}
       ${p.certificates ? `<p class="proj-meta"><b>Certificates:</b> ${p.certificates.join(' · ')}</p>` : ''}
-      <div class="proj-links">${links(p)}</div>
-      ${p.note ? `<p class="proj-note">${p.note}</p>` : ''}
+      ${links(p)}
     </article>`;
 }
 
@@ -57,7 +56,7 @@ export function mountProjects(el) {
     <ul class="proj-certs">
       ${certData.certificates.map((c) => `
         <li>${c.title} <span class="proj-meta">· ${c.issuer}</span>
-          ${c.image ? `<a href="${BASE}certificates/${c.image}" target="_blank" rel="noopener">View</a>` : '<span class="proj-link-empty">View</span>'}
+          ${c.image ? `<a href="${BASE}certificates/${c.image}" target="_blank" rel="noopener">View</a>` : ''}
           ${c.verify ? `<a href="${c.verify}" target="_blank" rel="noopener">Verify</a>` : ''}
         </li>`).join('')}
     </ul>
